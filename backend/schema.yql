@@ -1,0 +1,41 @@
+-- Схема YDB для приложения «ЖМИ»
+-- Применить: ydb yql --endpoint <...> --database <...> -f schema.yql
+
+CREATE TABLE users (
+    id Utf8,
+    phone Utf8,
+    role Utf8,          -- 'coach' | 'client'
+    name Utf8,
+    created_at Timestamp,
+    PRIMARY KEY (id),
+    INDEX idx_phone GLOBAL ON (phone)
+);
+
+CREATE TABLE clients (
+    coach_id Utf8,
+    client_id Utf8,
+    mood Utf8,          -- 'friendly' | 'sassy' | 'sergeant'
+    created_at Timestamp,
+    PRIMARY KEY (coach_id, client_id)
+);
+
+CREATE TABLE sessions (
+    id Utf8,
+    client_id Utf8,
+    coach_id Utf8,
+    title Utf8,
+    scheduled_at Timestamp,
+    status Utf8,        -- 'planned' | 'completed' | 'skipped'
+    duration_min Uint32,
+    PRIMARY KEY (id)
+);
+
+CREATE TABLE messages (
+    id Utf8,
+    coach_id Utf8,
+    client_id Utf8,
+    sender_id Utf8,
+    text Utf8,
+    created_at Timestamp,
+    PRIMARY KEY (id)
+);

@@ -1,0 +1,20 @@
+{
+  "name": "zhmi",
+  "version": "0.2.0",
+  "private": true,
+  "description": "«ЖМИ» — мобильное приложение для фитнеса с котом-качком Толиком. Монорепозиторий: core (мозг Толика) + web (React/Capacitor) + backend (Yandex Cloud).",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "lint": "npm --prefix web run lint",
+    "test:core": "npm --prefix core run test",
+    "install:web": "npm --prefix web install",
+    "install:backend": "npm --prefix backend install",
+    "install:core": "npm --prefix core install",
+    "dev:backend": "npm --prefix backend run package",
+    "mobile:sync": "npm --prefix web run mobile:sync",
+    "mobile:android": "npm --prefix web run mobile:android",
+    "mobile:ios": "npm --prefix web run mobile:ios"
+  }
+}

@@ -1,0 +1,138 @@
+openapi: 3.0.0
+info:
+  title: ЖМИ API
+  version: 0.1.0
+  description: >
+    Serverless API приложения «ЖМИ» (кабинет тренера с котом-качком Толиком).
+    Все пути проксируются в Cloud Functions, авторизация — JWT в заголовке Authorization.
+servers:
+  - url: https://d5dxxxxxxx.apigw.yandexcloud.net
+x-yc-apigateway:
+  # Общий ответ для CORS preflight
+  cors: true
+
+paths:
+  /auth:
+    post:
+      operationId: auth
+      summary: Вход по телефону
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${AUTH_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone: { type: string }
+                role: { type: string, enum: [coach, client] }
+                name: { type: string }
+      responses:
+        '200': { description: JWT и профиль }
+
+  /sessions:
+    get:
+      operationId: sessionsList
+      summary: Расписание тренировок
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${SESSIONS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      parameters:
+        - { name: from, in: query, schema: { type: string } }
+        - { name: to, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Список тренировок }
+    post:
+      operationId: sessionsCreate
+      summary: Создать тренировку (тренер)
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${SESSIONS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '201': { description: Создано }
+    patch:
+      operationId: sessionsUpdate
+      summary: Обновить статус тренировки (→ реакция Толика)
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${SESSIONS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '200': { description: Обновлено }
+
+  /messages:
+    get:
+      operationId: messagesList
+      summary: История чата с собеседником
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${MESSAGES_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      parameters:
+        - { name: peerId, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Сообщения }
+    post:
+      operationId: messagesSend
+      summary: Отправить сообщение
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${MESSAGES_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '201': { description: Отправлено }
+
+  /clients:
+    get:
+      operationId: clientsList
+      summary: Клиенты тренера
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${CLIENTS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '200': { description: Список клиентов }
+    post:
+      operationId: clientsAdd
+      summary: Добавить клиента
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${CLIENTS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '201': { description: Добавлено }
+
+  /reactions:
+    get:
+      operationId: reactionsDict
+      summary: Словарь реакций Толика
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${REACTIONS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '200': { description: Словарь реакций }
+    post:
+      operationId: reactionsResolve
+      summary: Реакция на событие с учётом тона
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: ${REACTIONS_FN_ID}
+        tag: $latest
+        service_account_id: ${SA_ID}
+      responses:
+        '200': { description: Поза и реплика }

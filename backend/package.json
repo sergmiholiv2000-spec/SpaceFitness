@@ -1,0 +1,24 @@
+{
+  "name": "zhmi-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Serverless backend для «ЖМИ» на сервисах Yandex Cloud: API Gateway + Cloud Functions + YDB + Object Storage",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package": "node scripts/package.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "@yandex-cloud/nodejs-sdk": "^2.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "ydb-sdk": "^5.11.1"
+  },
+  "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}

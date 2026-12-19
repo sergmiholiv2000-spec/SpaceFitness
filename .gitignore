@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Builds
+web/dist/
+backend/dist/
+core/dist/
+
+# Env
+.env
+.env.local
+
+# Capacitor native build artifacts
+web/android/app/build/
+web/android/build/
+web/android/.gradle/
+web/android/local.properties
+web/android/capacitor-cordova-android-plugins/
+web/ios/App/Pods/
+web/ios/App/build/
+web/ios/App/output/
+web/ios/App/App/public/
+web/ios/App/App/capacitor.config.json
+web/ios/App/App/capacitor.config.ts
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dev tooling caches
+tools/imgproc/node_modules/
